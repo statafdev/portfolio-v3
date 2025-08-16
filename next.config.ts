@@ -1,7 +1,8 @@
-import type { NextConfig } from "next";
+/** @type {import('next').NextConfig} */
+const withNextIntl = require("next-intl/plugin")();
 
-const nextConfig: NextConfig = {
-  /* config options here */
-};
+const nextConfig = withNextIntl({
+  // other config options
+});
 
-export default nextConfig;
+module.exports = nextConfig;
