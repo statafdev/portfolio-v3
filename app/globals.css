@@ -7,14 +7,18 @@
   cursor: none !important;
 }
 
+/* Hide native cursor */
+* {
+  cursor: none !important;
+}
+
 body {
   font-family: var(--font-gotham), sans-serif;
   cursor: none !important;
 }
 
-/* Hide native cursor */
-* {
-  cursor: none !important;
+html[lang="ar"] body {
+  font-family: var(--font-fustat), sans-serif;
 }
 
 /* Add specific overrides for clickable elements */

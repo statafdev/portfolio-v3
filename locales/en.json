@@ -1,6 +1,11 @@
 {
   "HomePage": {
-    "title": "Hello world!",
-    "about": "Go to the about page"
+    "switchLanguage": "Switch to Arabic",
+    "downloadResume": "Download Resume",
+    "clickMe": "Click me",
+    "cityAlgiers": "ALGIERS",
+    "firstName": "Rayene",
+    "lastName": "SLIMANI",
+    "handle": "@rayene.slim"
   }
 }

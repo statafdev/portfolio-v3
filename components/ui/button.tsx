@@ -60,7 +60,7 @@ function Button({
     >
       {children}
       {isAnimatedUnderline && (
-        <div className="absolute -bottom-1 left-0 h-0.5 bg-black w-0 group-hover:w-full transition-all duration-300 ease-in-out" />
+        <div className="absolute -bottom-1 h-0.5 bg-black w-0 group-hover:w-full transition-all duration-300 ease-in-out ltr:left-0 rtl:right-0" />
       )}
     </Comp>
   );

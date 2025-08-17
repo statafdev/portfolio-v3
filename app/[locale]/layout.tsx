@@ -5,6 +5,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { gotham } from "@/public/fonts/gotham";
+import { Fustat } from "next/font/google";
 import { getMetadata, getStructuredData } from "@/lib/metadata";
 
 export async function generateMetadata({
@@ -15,6 +16,13 @@ export async function generateMetadata({
   const { locale } = await params;
   return getMetadata(locale);
 }
+
+export const fustat = Fustat({
+  subsets: ["arabic", "latin"], // both to support bilingual text
+  weight: ["400", "500", "700"], // choose the weights you’ll use
+  display: "swap",
+  variable: "--font-fustat",
+});
 
 export default async function RootLayout({
   children,
@@ -36,7 +44,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${gotham.variable}`}
+      className={`${gotham.variable} ${fustat.variable}`}
       dir={locale === "ar" ? "rtl" : "ltr"}
     >
       <head>

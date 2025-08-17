@@ -2,11 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
-// import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
 function useClock() {
@@ -40,6 +39,8 @@ export default function Hero() {
   const time = useClock();
   const router = useRouter();
   const t = useTranslations("HomePage");
+  const locale = useLocale();
+  const otherLocale = locale === "en" ? "ar" : "en";
 
   const handleClick = () => {
     router.push("/about");
@@ -50,23 +51,28 @@ export default function Hero() {
       <div className="h-[100dvh] px-6 md:px-12 py-10 md:py-20 flex flex-col">
         {/* Header Bar */}
         <header className="flex items-start justify-between mb-auto">
-          <Button variant="animated-underline">SWITCH TO ARABIC</Button>
+          <Button variant="animated-underline">
+            <Link href="/" locale={otherLocale}>
+              {t("switchLanguage")}
+            </Link>
+          </Button>
+
           <div className="text-right hidden md:block">
             <p className="text-6xl leading-none tracking-tight">
-              <span className="font-medium">SLIMANI</span>
+              <span className="font-medium">{t("lastName")}</span>
               <br />
-              <span className="font-light">Rayene</span>
+              <span className="font-light">{t("firstName")}</span>
             </p>
           </div>
 
           <div className="flex flex-col gap-1 text-right text-sm md:text-base leading-tight md:hidden">
             <Button variant="animated-underline">
               <a href="/docs/CV-RAYENE-SLIM.pdf" download>
-                DOWNLOAD RESUME
+                {t("downloadResume")}
               </a>
             </Button>
             <Link className="text-gray-700 hidden md:inline" href="">
-              @rayene.slim
+              {t("handle")}
             </Link>
           </div>
         </header>
@@ -79,15 +85,11 @@ export default function Hero() {
             className="hidden md:flex flex-col items-center gap-1 cursor-pointer group absolute bottom-12"
           >
             <span className="text-sm md:text-base tracking-wide transition-all group-hover:text-lg">
-              Click Me
+              {t("clickMe")}
             </span>
             <motion.div
               animate={{ y: [0, -8, 0] }}
-              transition={{
-                duration: 1,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
+              transition={{ duration: 1, repeat: Infinity, ease: "easeInOut" }}
               className="transition-transform group-hover:scale-125"
             >
               <ChevronDown className="h-6 w-6" aria-hidden />
@@ -99,16 +101,18 @@ export default function Hero() {
         <footer className="hidden md:flex items-end justify-between">
           {/* Location & Time */}
           <div className="flex items-center gap-3 text-sm md:text-base">
-            <span className="tracking-wide font-normal">ALGIERS</span>
+            <span className="tracking-wide font-normal">
+              {t("cityAlgiers")}
+            </span>
             <span className="inline-flex h-3 w-3 rounded-full bg-black" />
             <time className="tabular-nums">{time}</time>
           </div>
 
-          {/* Name */}
+          {/* Name / links */}
           <div className="flex flex-col gap-4 items-end text-right text-sm md:text-base leading-tight">
             <Button variant="animated-underline">
               <a href="/docs/CV-RAYENE-SLIM.pdf" download>
-                DOWNLOAD RESUME
+                {t("downloadResume")}
               </a>
             </Button>
             <Button
@@ -116,7 +120,7 @@ export default function Hero() {
               variant="animated-underline"
               onClick={handleClick}
             >
-              @rayene.slim
+              {t("handle")}
             </Button>
           </div>
         </footer>
@@ -130,15 +134,11 @@ export default function Hero() {
           >
             <motion.div
               animate={{ x: [-20, 4, 0] }}
-              transition={{
-                duration: 1,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
+              transition={{ duration: 1, repeat: Infinity, ease: "easeInOut" }}
               className="flex items-center gap-1 transition-transform group-hover:scale-110"
             >
               <span className="text-base tracking-wide transition-all group-hover:text-lg">
-                Click ME
+                {t("clickMe")}
               </span>
               <ChevronRight className="h-6 w-6" aria-hidden />
             </motion.div>
@@ -147,15 +147,17 @@ export default function Hero() {
           {/* Mobile Name - Bigger */}
           <div className="text-left w-full">
             <p className="text-6xl leading-none tracking-tight">
-              <span className="font-normal">SLIMANI</span>
+              <span className="font-normal">{t("lastName")}</span>
               <br />
-              <span className="font-light">Rayene</span>
+              <span className="font-light">{t("firstName")}</span>
             </p>
           </div>
 
           {/* Mobile Location & Time - Under name */}
           <div className="flex justify-start gap-3 w-full max-w-xs">
-            <span className="tracking-wide font-normal text-base">ALGIERS</span>
+            <span className="tracking-wide font-normal text-base">
+              {t("cityAlgiers")}
+            </span>
             <div className="flex items-center gap-3">
               <span className="inline-flex h-3 w-3 rounded-full bg-black" />
               <time className="tabular-nums text-base">{time}</time>

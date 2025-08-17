@@ -1,6 +1,11 @@
 {
   "HomePage": {
-    "title": "Hello world!",
-    "about": "Go to the about page"
+    "switchLanguage": "تغيير اللغة",
+    "downloadResume": "تحميل السيرة الذاتية",
+    "clickMe": "اضغط هنا",
+    "cityAlgiers": "الجزائر",
+    "firstName": "ريـــــــان",
+    "lastName": "سليماني",
+    "handle": "@rayene.slim"
   }
 }
